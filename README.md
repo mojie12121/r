@@ -1,6 +1,6 @@
 # mojie12121 — personal site
 
-A small, warm personal site: a large serif name on the left and the raccoon PFP on the right,
+A warm personal site: a large serif name on the left and the raccoon PFP on the right,
 rendered entirely in ASCII.
 
 **Live:** https://mojie12121.github.io/r/
@@ -12,11 +12,11 @@ rendered entirely in ASCII.
 - React 19, TypeScript and Vite.
 - The portrait is generated from `public/PFP.jpeg` at build time by
   `scripts/generate-ascii.mjs` — no image processing happens in the browser.
-- A monochrome portrait: black glyphs on a warm paper card, with no colour.
+- A monochrome portrait drawn directly on the page: black ink on paper in light
+  mode, paper-coloured ink on the dark page in dark mode. No card or frame.
 - Two character grids: 96 × 58 on desktop and 64 × 38 on narrow screens.
-- Light theme by default, with a dark theme toggle. The portrait stays black-on-paper
-  in both themes. The theme choice is stored in `localStorage`.
-- Copy the portrait as plain ASCII text.
+- Light theme by default, with a dark theme toggle. The portrait inks itself with
+  the theme. The theme choice is stored in `localStorage`.
 - Respects `prefers-reduced-motion`.
 
 ## Run locally
@@ -57,7 +57,7 @@ public/og.jpg                social preview image
 scripts/generate-ascii.mjs   image → ASCII data
 src/data/portrait.ts         generated portrait data
 src/components/              portrait renderer and icons
-src/App.tsx                  page content, theme, modes, copy
+src/App.tsx                  page content and theme
 src/index.css                design system and layout
 ```
 

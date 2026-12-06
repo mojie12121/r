@@ -1,18 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AsciiPortrait } from './components/AsciiPortrait';
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
-  CheckIcon,
-  CopyIcon,
   MoonIcon,
   SunIcon,
 } from './components/Icons';
 import { portraitCompact, portraitWide } from './data/portrait';
-import { copyText, toPlainText } from './lib/portrait';
 
 type Theme = 'light' | 'dark';
-type CopyState = 'idle' | 'copied' | 'error';
 
 const BASE = import.meta.env.BASE_URL;
 const PFP_URL = `${BASE}PFP.jpeg`;
@@ -25,8 +21,6 @@ function getInitialTheme(): Theme {
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-  const [copyState, setCopyState] = useState<CopyState>('idle');
-  const copyTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -40,24 +34,9 @@ export default function App() {
       ?.setAttribute('content', theme === 'dark' ? '#100e0b' : '#f3eee3');
   }, [theme]);
 
-  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
-
   const toggleTheme = () => {
     setTheme((current) => (current === 'light' ? 'dark' : 'light'));
   };
-
-  const copyPortrait = async () => {
-    const data = window.matchMedia('(max-width: 480px)').matches
-      ? portraitCompact
-      : portraitWide;
-    const ok = await copyText(toPlainText(data));
-    setCopyState(ok ? 'copied' : 'error');
-    window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopyState('idle'), 2000);
-  };
-
-  const copyLabel =
-    copyState === 'copied' ? 'Copied' : copyState === 'error' ? 'Copy failed' : 'Copy ASCII';
 
   return (
     <>
@@ -86,11 +65,6 @@ export default function App() {
 
         <main className="hero">
           <section className="intro" aria-labelledby="site-title">
-            <p className="eyebrow">
-              <span className="eyebrow-dot" aria-hidden="true" />
-              A small corner of the web
-            </p>
-
             <h1 className="name" id="site-title" aria-label="mojie12121">
               <span className="name-line">mojie</span>
               <span className="name-line">
@@ -120,62 +94,10 @@ export default function App() {
             </nav>
           </section>
 
-          <figure className="art">
-            <div className="art-frame">
-              <div className="art-top">
-                <span className="art-file">
-                  <span className="art-file-dot" aria-hidden="true" />
-                  PFP.jpeg
-                </span>
-                <span className="art-meta">
-                  <span className="meta-wide">
-                    ASCII — {portraitWide.cols} × {portraitWide.rows.length}
-                  </span>
-                  <span className="meta-compact">
-                    ASCII — {portraitCompact.cols} × {portraitCompact.rows.length}
-                  </span>
-                </span>
-              </div>
-
-              <div className="art-stage">
-                <AsciiPortrait data={portraitWide} className="ascii--wide" />
-                <AsciiPortrait data={portraitCompact} className="ascii--compact" />
-              </div>
-            </div>
-
-            <figcaption className="art-caption">
-              <span className="art-note">
-                <span className="meta-wide">
-                  Rendered with {portraitWide.glyphs.toLocaleString('en-US')} glyphs.
-                </span>
-                <span className="meta-compact">
-                  Rendered with {portraitCompact.glyphs.toLocaleString('en-US')} glyphs.
-                </span>
-              </span>
-
-              <div className="art-actions">
-                <button
-                  className={`copy-button${copyState === 'copied' ? ' is-copied' : ''}${
-                    copyState === 'error' ? ' is-error' : ''
-                  }`}
-                  type="button"
-                  onClick={copyPortrait}
-                  aria-label="Copy the ASCII portrait to the clipboard"
-                >
-                  {copyState === 'copied' ? <CheckIcon /> : <CopyIcon />}
-                  <span>{copyLabel}</span>
-                </button>
-              </div>
-            </figcaption>
-          </figure>
-
-          <span className="sr-only" aria-live="polite">
-            {copyState === 'copied'
-              ? 'ASCII portrait copied to clipboard.'
-              : copyState === 'error'
-                ? 'Copy failed.'
-                : ''}
-          </span>
+          <div className="art">
+            <AsciiPortrait data={portraitWide} className="ascii--wide" />
+            <AsciiPortrait data={portraitCompact} className="ascii--compact" />
+          </div>
         </main>
 
         <footer className="site-footer">

@@ -45,20 +45,3 @@ export function MoonIcon({ className }: IconProps) {
     </svg>
   );
 }
-
-export function CopyIcon({ className }: IconProps) {
-  return (
-    <svg {...common} className={className}>
-      <rect x="5.5" y="5.5" width="8" height="8" rx="1.2" />
-      <path d="M10.5 5.5v-2A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2" />
-    </svg>
-  );
-}
-
-export function CheckIcon({ className }: IconProps) {
-  return (
-    <svg {...common} className={className}>
-      <path d="m3 8.5 3.2 3.2L13 5" />
-    </svg>
-  );
-}

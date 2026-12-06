@@ -2,13 +2,11 @@
 export type PortraitData = {
   cols: number;
   rows: string[];
-  glyphs: number;
   ramp: string;
 };
 
 export const portraitWide: PortraitData = {
   cols: 96,
-  glyphs: 4080,
   ramp: " .:-=+*#%@",
   rows: [
   "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -74,7 +72,6 @@ export const portraitWide: PortraitData = {
 
 export const portraitCompact: PortraitData = {
   cols: 64,
-  glyphs: 1784,
   ramp: " .:-=+*#%@",
   rows: [
   "0000000000000000000000000000000000000000000000000000000000000000",
