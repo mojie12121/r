@@ -12,11 +12,10 @@ rendered entirely in ASCII.
 - React 19, TypeScript and Vite.
 - The portrait is generated from `public/PFP.jpeg` at build time by
   `scripts/generate-ascii.mjs` — no image processing happens in the browser.
+- A monochrome portrait: black glyphs on a warm paper card, with no colour.
 - Two character grids: 96 × 58 on desktop and 64 × 38 on narrow screens.
-- **Ink** mode (cream glyphs with amber eyes) and **Color** mode (a 15-colour palette
-  sampled from the photo).
-- Light theme by default, with a dark theme toggle. The choice is stored in
-  `localStorage`.
+- Light theme by default, with a dark theme toggle. The portrait stays black-on-paper
+  in both themes. The theme choice is stored in `localStorage`.
 - Copy the portrait as plain ASCII text.
 - Respects `prefers-reduced-motion`.
 
@@ -37,8 +36,8 @@ npm run generate
 ```
 
 This reads `public/PFP.jpeg`, crops to the face, removes the background with a
-flood fill, samples both character grids and writes `src/data/portrait.ts`.
-`sharp` is only needed for this step.
+flood fill, samples both character grids and writes the monochrome character data
+in `src/data/portrait.ts`. `sharp` is only needed for this step.
 
 ## Build
 

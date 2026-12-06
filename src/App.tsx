@@ -12,7 +12,6 @@ import { portraitCompact, portraitWide } from './data/portrait';
 import { copyText, toPlainText } from './lib/portrait';
 
 type Theme = 'light' | 'dark';
-type AsciiMode = 'ink' | 'color';
 type CopyState = 'idle' | 'copied' | 'error';
 
 const BASE = import.meta.env.BASE_URL;
@@ -26,7 +25,6 @@ function getInitialTheme(): Theme {
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-  const [mode, setMode] = useState<AsciiMode>('ink');
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const copyTimer = useRef<number | undefined>(undefined);
 
@@ -140,8 +138,8 @@ export default function App() {
               </div>
 
               <div className="art-stage">
-                <AsciiPortrait data={portraitWide} mode={mode} className="ascii--wide" />
-                <AsciiPortrait data={portraitCompact} mode={mode} className="ascii--compact" />
+                <AsciiPortrait data={portraitWide} className="ascii--wide" />
+                <AsciiPortrait data={portraitCompact} className="ascii--compact" />
               </div>
             </div>
 
@@ -156,23 +154,6 @@ export default function App() {
               </span>
 
               <div className="art-actions">
-                <div className="segmented" role="group" aria-label="ASCII color mode">
-                  <button
-                    type="button"
-                    aria-pressed={mode === 'ink'}
-                    onClick={() => setMode('ink')}
-                  >
-                    Ink
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={mode === 'color'}
-                    onClick={() => setMode('color')}
-                  >
-                    Color
-                  </button>
-                </div>
-
                 <button
                   className={`copy-button${copyState === 'copied' ? ' is-copied' : ''}${
                     copyState === 'error' ? ' is-error' : ''
