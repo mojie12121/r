@@ -14,7 +14,7 @@ export function AsciiPortrait({ data, className = '' }: AsciiPortraitProps) {
     <div
       className={`ascii ${className}`.trim()}
       role="img"
-      aria-label="ASCII portrait of a raccoon, generated from PFP.jpeg"
+      aria-label="Portrait of mojie12121"
     >
       <div className="ascii-pre" aria-hidden="true">
         {lines.map((line, y) => (

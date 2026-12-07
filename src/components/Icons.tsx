@@ -21,14 +21,6 @@ export function ArrowUpRightIcon({ className }: IconProps) {
   );
 }
 
-export function ArrowDownIcon({ className }: IconProps) {
-  return (
-    <svg {...common} className={className}>
-      <path d="M8 3v10M3.8 8.8 8 13l4.2-4.2" />
-    </svg>
-  );
-}
-
 export function SunIcon({ className }: IconProps) {
   return (
     <svg {...common} className={className}>

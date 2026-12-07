@@ -1,17 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AsciiPortrait } from './components/AsciiPortrait';
-import {
-  ArrowDownIcon,
-  ArrowUpRightIcon,
-  MoonIcon,
-  SunIcon,
-} from './components/Icons';
+import { ArrowUpRightIcon, MoonIcon, SunIcon } from './components/Icons';
 import { portraitCompact, portraitWide } from './data/portrait';
 
 type Theme = 'light' | 'dark';
 
 const BASE = import.meta.env.BASE_URL;
-const PFP_URL = `${BASE}PFP.jpeg`;
 const GITHUB_URL = 'https://github.com/mojie12121';
 const REPO_URL = 'https://github.com/mojie12121/r';
 
@@ -67,7 +61,7 @@ export default function App() {
           <section className="intro" aria-labelledby="site-title">
             <h1 className="name" id="site-title" aria-label="mojie12121">
               <span className="name-line">mojie</span>
-              <span className="name-line">
+              <span className="name-line name-line--digits">
                 12121
                 <span className="name-dot" aria-hidden="true">
                   .
@@ -77,8 +71,7 @@ export default function App() {
 
             <p className="lede">
               Hi — I&apos;m <strong>mojie12121</strong>. This is my personal site: a quiet place
-              for experiments, notes, and small things I build for the web. The portrait is my{' '}
-              <em>PFP.jpeg</em>, drawn entirely in ASCII.
+              for experiments, notes, and small things I build for the web.
             </p>
 
             <nav className="links" aria-label="Links">
@@ -87,9 +80,6 @@ export default function App() {
               </a>
               <a className="link" href={REPO_URL} target="_blank" rel="noreferrer">
                 Source <ArrowUpRightIcon />
-              </a>
-              <a className="link" href={PFP_URL} download="PFP.jpeg">
-                PFP.jpeg <ArrowDownIcon />
               </a>
             </nav>
           </section>
