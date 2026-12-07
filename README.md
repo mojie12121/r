@@ -1,13 +1,15 @@
 # mojie12121 — personal site
 
 A quiet personal site: the name set large in an Euler-style math serif, a short
-introduction, and a couple of links.
+introduction, and a directory of links worth keeping close.
 
 **Live:** https://mojie12121.github.io/r/
+**Directory:** https://mojie12121.github.io/r/links/
 
 ## What's inside
 
 - React 19, TypeScript and Vite.
+- Two static pages built by Vite: the home page and `links/` (the directory).
 - The wordmark and headline use **Neo Euler**, an open-source interpretation of
   the AMS Euler math typeface. The font is subset to the Latin alphabet and
   shipped as a 18 KB WOFF2 in `src/assets/fonts/neo-euler.woff2`.
@@ -38,18 +40,49 @@ Pushes to `main` are built and deployed to GitHub Pages by
 ## Structure
 
 ```text
+links/index.html                directory page entry
 public/favicon.svg              favicon
 public/fonts/OFL.txt            Neo Euler license
 public/PFP.jpeg                 portrait source photo
 src/assets/fonts/neo-euler.woff2 subsetted wordmark font
-src/components/                 portrait renderer and icons
+src/components/                 portrait renderer, icons, shared header/footer
+src/data/links.ts               directory contents (edit this to add sites)
 src/data/portrait.ts            portrait character data
 src/lib/portrait.ts             portrait decoder
-src/App.tsx                     page content and theme
+src/lib/theme.ts                light/dark theme state
+src/App.tsx                     home page
+src/LinksPage.tsx               directory page
 src/index.css                   design system and layout
 ```
 
-The page copy and links live in `src/App.tsx`.
+The home page copy and links live in `src/App.tsx`.
+
+## Directory
+
+The directory is a second static page at `/r/links/`, linked from the home page.
+It has 20 entries in four groups, a live filter (press `/` to focus, `Esc` to
+clear), and stable catalogue numbers.
+
+To add a site, append an object to a group in `src/data/links.ts`:
+
+```ts
+{
+  label: 'GitHub',
+  href: 'https://github.com/mojie12121',
+  domain: 'github.com',
+  note: 'code, issues, the usual',
+}
+```
+
+`note` is optional. Order inside a group is curated — the site does not sort
+alphabetically. Bump `linksUpdated` when the list changes; it is shown in the
+page eyebrow. The filter matches label, domain, note, and group name.
+
+## Build output
+
+`npm run build` emits `dist/index.html` and `dist/links/index.html` (see
+`build.rollupOptions.input` in `vite.config.ts`). Both pages are served as plain
+files by GitHub Pages, so there is no SPA router or 404 fallback.
 
 ## Font
 

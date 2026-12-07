@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Directory — mojie12121</title>
+    <meta
+      name="description"
+      content="A directory of the sites mojie12121 visits often — tools, references, and reading."
+    />
+    <meta name="author" content="mojie12121" />
+    <meta name="theme-color" content="#f3eee3" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="canonical" href="https://mojie12121.github.io/r/links/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Directory — mojie12121" />
+    <meta
+      property="og:description"
+      content="A directory of the sites mojie12121 visits often — tools, references, and reading."
+    />
+    <meta property="og:url" content="https://mojie12121.github.io/r/links/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Directory — mojie12121" />
+    <meta
+      name="twitter:description"
+      content="A directory of the sites mojie12121 visits often — tools, references, and reading."
+    />
+
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('mojie-theme');
+          const dark = stored === 'dark';
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', dark ? '#100e0b' : '#f3eee3');
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/links-main.tsx"></script>
+  </body>
+</html>

@@ -1,61 +1,21 @@
-import { useEffect, useState } from 'react';
 import { AsciiPortrait } from './components/AsciiPortrait';
-import { ArrowUpRightIcon, MoonIcon, SunIcon } from './components/Icons';
+import { ArrowRightIcon, ArrowUpRightIcon } from './components/Icons';
+import { SiteFooter } from './components/SiteFooter';
+import { SiteHeader } from './components/SiteHeader';
 import { portraitCompact, portraitWide } from './data/portrait';
-
-type Theme = 'light' | 'dark';
 
 const BASE = import.meta.env.BASE_URL;
 const GITHUB_URL = 'https://github.com/mojie12121';
 const REPO_URL = 'https://github.com/mojie12121/r';
 
-function getInitialTheme(): Theme {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-}
-
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('mojie-theme', theme);
-    } catch {
-      // storage may be disabled; the site still works
-    }
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#100e0b' : '#f3eee3');
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((current) => (current === 'light' ? 'dark' : 'light'));
-  };
-
   return (
     <>
       <div className="page-glow" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 
       <div className="page">
-        <header className="site-header">
-          <a className="brand" href={BASE} aria-label="mojie12121 — home">
-            <span className="brand-mark" aria-hidden="true">
-              m
-            </span>
-            <span className="brand-text">mojie12121</span>
-          </a>
-
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-          >
-            {theme === 'light' ? <MoonIcon /> : <SunIcon />}
-          </button>
-        </header>
+        <SiteHeader />
 
         <main className="hero">
           <section className="intro" aria-labelledby="site-title">
@@ -81,6 +41,9 @@ export default function App() {
               <a className="link" href={REPO_URL} target="_blank" rel="noreferrer">
                 Source <ArrowUpRightIcon />
               </a>
+              <a className="link" href={`${BASE}links/`}>
+                Directory <ArrowRightIcon />
+              </a>
             </nav>
           </section>
 
@@ -90,16 +53,7 @@ export default function App() {
           </div>
         </main>
 
-        <footer className="site-footer">
-          <span>© 2026 mojie12121</span>
-          <span className="footer-meta">
-            <span>React</span>
-            <span aria-hidden="true">/</span>
-            <span>Vite</span>
-            <span aria-hidden="true">/</span>
-            <span>GitHub Pages</span>
-          </span>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   );
