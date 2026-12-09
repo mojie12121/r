@@ -10,9 +10,12 @@ introduction, and a directory of links worth keeping close.
 
 - React 19, TypeScript and Vite.
 - Two static pages built by Vite: the home page and `links/` (the directory).
-- The wordmark and headline use **Neo Euler**, an open-source interpretation of
-  the AMS Euler math typeface. The font is subset to the Latin alphabet and
+- The wordmark and page titles use **Neo Euler**, an open-source interpretation
+  of the AMS Euler math typeface. The font is subset to the Latin alphabet and
   shipped as a 18 KB WOFF2 in `src/assets/fonts/neo-euler.woff2`.
+- Site names inside the directory (GitHub, MDN, …) use **Gelasio** (a
+  metric-compatible take on Georgia) at weight 500, loaded from
+  `@fontsource/gelasio`.
 - Light theme by default, with a dark theme toggle. The theme choice is stored in
   `localStorage`.
 - Respects `prefers-reduced-motion`.
@@ -60,17 +63,19 @@ The home page copy and links live in `src/App.tsx`.
 ## Directory
 
 The directory is a second static page at `/r/links/`, linked from the home page.
-It has 20 entries in four groups, a live filter (press `/` to focus, `Esc` to
-clear), and stable catalogue numbers.
+It has 27 entries in four groups (Websites, Tools, Books, Collections), one
+entry per row, with a live filter (press `/` to focus, `Esc` to clear) and
+stable catalogue numbers. The list mirrors the notes in
+`F:\document\Markdown笔记\网络资源`; add a group when you start a new category.
 
 To add a site, append an object to a group in `src/data/links.ts`:
 
 ```ts
 {
-  label: 'GitHub',
-  href: 'https://github.com/mojie12121',
-  domain: 'github.com',
-  note: 'code, issues, the usual',
+  label: 'StyleKit',
+  href: 'https://www.stylekit.top/zh',
+  domain: 'stylekit.top',
+  note: 'design styles and UI prompts',
 }
 ```
 
@@ -86,7 +91,10 @@ files by GitHub Pages, so there is no SPA router or 404 fallback.
 
 ## Font
 
-Neo Euler is licensed under the SIL Open Font License; the license text is kept
-in `public/fonts/OFL.txt`. The bundled file is a subset containing the Latin
+The wordmark, page titles and the small brand lockup use Neo Euler, licensed
+under the SIL Open Font License; the license text is kept in
+`public/fonts/OFL.txt`. The bundled file is a subset containing the Latin
 letters, digits and punctuation, taken from `euler.otf` at
 https://github.com/khaledhosny/euler-otf.
+
+Directory entry names use Gelasio via `@fontsource/gelasio` (OFL).

@@ -7,6 +7,9 @@ import { linkGroups, linksUpdated } from './data/links';
 
 const BASE = import.meta.env.BASE_URL;
 
+/** "1 site" reads better than "1 sites" while the list is short. */
+const siteCount = (n: number) => `${n} ${n === 1 ? 'site' : 'sites'}`;
+
 export default function LinksPage() {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -78,7 +81,7 @@ export default function LinksPage() {
             <p className="eyebrow">
               <span>Index</span>
               <span aria-hidden="true">/</span>
-              <span>{total} sites</span>
+              <span>{siteCount(total)}</span>
               <span aria-hidden="true">/</span>
               <span>{linksUpdated}</span>
             </p>
@@ -112,7 +115,7 @@ export default function LinksPage() {
               spellCheck={false}
             />
             <span className="filter-count" aria-live="polite">
-              {q ? `${shown} / ${total}` : `${total} sites`}
+              {q ? `${shown} / ${total}` : siteCount(total)}
             </span>
           </div>
 
