@@ -63,7 +63,7 @@ The home page copy and links live in `src/App.tsx`.
 ## Directory
 
 The directory is a second static page at `/r/links/`, linked from the home page.
-It has 27 entries in four groups (Websites, Tools, Books, Collections), one
+It has 29 entries in four groups (Websites, Tools, Books, Collections), one
 entry per row, with a live filter (press `/` to focus, `Esc` to clear) and
 stable catalogue numbers. The list mirrors the notes in
 `F:\document\Markdown笔记\网络资源`; add a group when you start a new category.

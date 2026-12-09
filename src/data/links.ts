@@ -28,6 +28,18 @@ export const linkGroups: LinkGroup[] = [
     title: 'Websites',
     entries: [
       {
+        label: 'HARDWOOD',
+        href: 'https://mojie12121.github.io/nba/',
+        domain: 'mojie12121.github.io',
+        note: 'NBA player database',
+      },
+      {
+        label: '箱根駅伝',
+        href: 'https://mojie12121.github.io/hakone-ekiden/',
+        domain: 'mojie12121.github.io',
+        note: '10 stages, 217.1 km',
+      },
+      {
         label: 'StyleKit',
         href: 'https://www.stylekit.top/zh',
         domain: 'stylekit.top',
