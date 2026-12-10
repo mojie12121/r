@@ -14,8 +14,9 @@ introduction, and a directory of links worth keeping close.
   of the AMS Euler math typeface. The font is subset to the Latin alphabet and
   shipped as a 18 KB WOFF2 in `src/assets/fonts/neo-euler.woff2`.
 - Site names inside the directory (GitHub, MDN, …) use **Gelasio** (a
-  metric-compatible take on Georgia) at weight 500, loaded from
-  `@fontsource/gelasio`.
+  metric-compatible take on Georgia) at weight 500. Gelasio, JetBrains Mono and
+  Neo Euler are self-hosted as WOFF2 files in `src/assets/fonts/` and preloaded
+  per page at build time.
 - Light theme by default, with a dark theme toggle. The theme choice is stored in
   `localStorage`.
 - Respects `prefers-reduced-motion`.
@@ -44,10 +45,14 @@ Pushes to `main` are built and deployed to GitHub Pages by
 
 ```text
 links/index.html                directory page entry
+404.html                        GitHub Pages not-found page
 public/favicon.svg              favicon
-public/fonts/OFL.txt            Neo Euler license
-public/PFP.jpeg                 portrait source photo
-src/assets/fonts/neo-euler.woff2 subsetted wordmark font
+public/fonts/OFL*.txt           font licenses (Neo Euler, Gelasio, JetBrains Mono)
+public/og.png                   1200×630 link-preview card
+public/robots.txt               crawler policy + sitemap
+public/sitemap.xml              the two page URLs
+assets-source/PFP.jpeg          portrait source photo (not deployed)
+src/assets/fonts/               self-hosted WOFF2 fonts
 src/components/                 portrait renderer, icons, shared header/footer
 src/data/links.ts               directory contents (edit this to add sites)
 src/data/portrait.ts            portrait character data
@@ -85,9 +90,10 @@ page eyebrow. The filter matches label, domain, note, and group name.
 
 ## Build output
 
-`npm run build` emits `dist/index.html` and `dist/links/index.html` (see
-`build.rollupOptions.input` in `vite.config.ts`). Both pages are served as plain
-files by GitHub Pages, so there is no SPA router or 404 fallback.
+`npm run build` emits `dist/index.html`, `dist/links/index.html` and
+`dist/404.html` (see `build.rollupOptions.input` in `vite.config.ts`). All three
+are served as plain files by GitHub Pages, so there is no SPA router; the 404
+page is what Pages shows for unknown paths under `/r/`.
 
 ## Font
 
@@ -97,4 +103,6 @@ under the SIL Open Font License; the license text is kept in
 letters, digits and punctuation, taken from `euler.otf` at
 https://github.com/khaledhosny/euler-otf.
 
-Directory entry names use Gelasio via `@fontsource/gelasio` (OFL).
+Directory entry names use Gelasio, and labels use JetBrains Mono. Both are
+subset to Latin, self-hosted as WOFF2 in `src/assets/fonts/`, and licensed under
+the SIL Open Font License (see `public/fonts/`).

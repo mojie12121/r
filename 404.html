@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — mojie12121</title>
+    <meta name="description" content="Page not found on mojie12121's personal site." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f3eee3" />
+    <link rel="icon" type="image/svg+xml" href="/r/favicon.svg" />
+
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('mojie-theme');
+          const dark = stored === 'dark';
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', dark ? '#100e0b' : '#f3eee3');
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <style>
+      :root {
+        --paper: #f3eee3;
+        --ink: #211c14;
+        --muted: #6f6352;
+        --line: #d9d0bd;
+        --accent: #9c5b12;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+
+      html[data-theme='dark'] {
+        --paper: #100e0b;
+        --ink: #f1e9d7;
+        --muted: #978a73;
+        --line: #2b251c;
+        --accent: #e0a44a;
+      }
+
+      html[data-theme='light'] {
+        color-scheme: light;
+      }
+
+      html[data-theme='dark'] {
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 24px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: min(100%, 34rem);
+      }
+
+      .code {
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 18px 0 0;
+        font-family: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+        font-size: clamp(2.6rem, 8vw, 4.6rem);
+        font-weight: 400;
+        line-height: 1.05;
+      }
+
+      p {
+        max-width: 30rem;
+        margin: 18px 0 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      a {
+        color: inherit;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+        transition: color 0.25s ease, border-color 0.25s ease;
+      }
+
+      a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        a {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">404 / not found</p>
+      <h1>Nothing here.</h1>
+      <p>
+        The page you followed does not exist. Start from the home page, or browse the
+        directory of sites worth keeping close.
+      </p>
+      <nav aria-label="Alternative pages">
+        <a href="/r/">Home</a>
+        <a href="/r/links/">Directory</a>
+      </nav>
+    </main>
+  </body>
+</html>
